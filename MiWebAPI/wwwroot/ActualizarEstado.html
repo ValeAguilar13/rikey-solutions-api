@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Estatus - Rikey</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f1626;
+            --neon-cyan: #00f0ff;
+            --neon-cyan-glow: rgba(0, 240, 255, 0.4);
+            --input-bg: rgba(15, 22, 38, 0.85);
+            --text-light: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--bg-dark) !important;
+            background-image: radial-gradient(circle at center, #1b2436 0%, var(--bg-dark) 100%) !important;
+            color: var(--text-light) !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .neon-title {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan-glow);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .neon-container {
+            background-color: rgba(15, 23, 42, 0.65) !important;
+            border: 1px solid var(--neon-cyan) !important;
+            box-shadow: 0 0 20px var(--neon-cyan-glow), inset 0 0 10px rgba(0, 240, 255, 0.1) !important;
+            border-radius: 8px;
+        }
+
+        .form-control, .form-select {
+            background-color: var(--input-bg) !important;
+            border: 1px solid rgba(0, 240, 255, 0.4) !important;
+            color: #ffffff !important;
+        }
+
+            .form-control::placeholder {
+                color: rgba(255, 255, 255, 0.35) !important;
+            }
+
+        option {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+        }
+
+        .btn-neon {
+            background-color: transparent;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+            .btn-neon:hover {
+                background-color: var(--neon-cyan);
+                color: var(--bg-dark);
+                box-shadow: 0 0 15px var(--neon-cyan);
+            }
+
+        .table-neon {
+            color: var(--text-light);
+            border-color: rgba(0, 240, 255, 0.25);
+        }
+
+            .table-neon thead th {
+                color: var(--neon-cyan);
+                text-transform: uppercase;
+                font-size: 0.8rem;
+                border-bottom: 1px solid var(--neon-cyan);
+                background-color: rgba(0, 240, 255, 0.05);
+            }
+    </style>
+</head>
+<body class="pt-3 pt-md-4 pb-4">
+    <div class="container-fluid px-2 px-sm-3 px-md-4 my-3 my-md-4" style="max-width: 1300px;">
+        <div class="d-flex justify-content-between align-items-center mb-3 mb-md-4 flex-wrap gap-2">
+            <a href="menu.html" class="btn btn-neon btn-sm px-3 py-2 text-decoration-none">
+                <i class="bi bi-arrow-left"></i> regresar al menú
+            </a>
+            <a href="VerOrden.html" class="btn btn-neon btn-sm px-3 py-2 text-decoration-none">
+                <i class="bi bi-card-list"></i> ver órdenes
+            </a>
+        </div>
+
+        <div class="text-center mb-3 mb-md-4 px-2">
+            <h2 class="fw-bold neon-title mb-2 fs-4 fs-md-2"><i class="bi bi-arrow-repeat"></i> Actualizar Estatus de Orden</h2>
+            <p class="text-light opacity-75 small mb-0">Selecciona el nuevo estado de reparación y guarda el movimiento en el historial</p>
+        </div>
+
+        <div class="neon-container p-2 p-sm-3 mb-3 mb-md-4">
+            <input type="text" id="buscador" class="form-control" placeholder="Filtrar por folio, cliente o equipo...">
+        </div>
+
+        <div class="neon-container p-2 p-sm-3 p-md-4">
+            <div class="table-responsive">
+                <table class="table table-neon align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="text-nowrap">Folio</th>
+                            <th class="text-nowrap">Cliente</th>
+                            <th class="text-nowrap">Equipo</th>
+                            <th class="text-nowrap">Servicio</th>
+                            <th class="text-nowrap">Estatus Actual</th>
+                            <th class="text-nowrap" style="min-width: 240px;">Nuevo Estatus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaActualizar">
+                        <tr><td colspan="6" class="text-center py-4 text-info">Cargando órdenes...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+                // @ts-nocheck
+                document.addEventListener('DOMContentLoaded', () => {
+                    const tablaActualizar = document.getElementById('tablaActualizar');
+                    const buscador = document.getElementById('buscador');
+                    let ordenesGlobal = [];
+                    let catalogoEstatus = [];
+
+                    function obtenerColorBadge(estatus) {
+                        const t = estatus.toLowerCase();
+                        if (t.includes('recibido')) return 'bg-info text-dark';
+                        if (t.includes('diagnóstico') || t.includes('reparación')) return 'bg-warning text-dark';
+                        if (t.includes('listo')) return 'bg-primary';
+                        if (t.includes('entregado')) return 'bg-success';
+                        if (t.includes('cancelado')) return 'bg-danger';
+                        return 'bg-secondary';
+                    }
+
+                    async function cargarDatos() {
+                        tablaActualizar.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-info">Cargando órdenes...</td></tr>';
+                        try {
+                            if (catalogoEstatus.length === 0) {
+                                const resEst = await fetch('/api/Orden/estatus');
+                                catalogoEstatus = await resEst.json();
+                            }
+                            const resOrd = await fetch('/api/Orden');
+                            ordenesGlobal = await resOrd.json();
+                            renderizar();
+                        } catch (e) {
+                            tablaActualizar.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Error de conexión.</td></tr>';
+                        }
+                    }
+
+                    function renderizar() {
+                        const texto = buscador.value.trim().toLowerCase();
+                        const filtradas = ordenesGlobal.filter(o =>
+                            o.folio.toLowerCase().includes(texto) ||
+                            o.cliente.toLowerCase().includes(texto) ||
+                            o.marca.toLowerCase().includes(texto) ||
+                            o.modelo.toLowerCase().includes(texto)
+                        );
+
+                        if (filtradas.length === 0) {
+                            tablaActualizar.innerHTML = '<tr><td colspan="6" class="text-center py-4 opacity-75">No se encontraron órdenes.</td></tr>';
+                            return;
+                        }
+
+                        tablaActualizar.innerHTML = filtradas.map(o => {
+                            const opciones = catalogoEstatus.map(st =>
+                                `<option value="${st.idStatus}" ${st.idStatus === o.idStatus ? 'selected' : ''}>${st.nombre}</option>`
+                            ).join('');
+
+                            return `
+                                <tr>
+                                    <td class="fw-bold text-info text-nowrap">${o.folio}</td>
+                                    <td class="text-nowrap"><div>${o.cliente}</div><small class="opacity-75">${o.telefono}</small></td>
+                                    <td class="text-nowrap">${o.marca} ${o.modelo}</td>
+                                    <td class="small" style="min-width: 160px;">${o.servicio}</td>
+                                    <td class="text-nowrap"><span class="badge ${obtenerColorBadge(o.estatus)}">${o.estatus}</span></td>
+                                    <td>
+                                        <div class="input-group input-group-sm flex-nowrap">
+                                            <select class="form-select select-estatus" data-id="${o.idOrden}">${opciones}</select>
+                                            <button class="btn btn-neon btn-guardar text-nowrap" data-id="${o.idOrden}">
+                                                <i class="bi bi-check-lg"></i> Guardar
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>`;
+                        }).join('');
+                    }
+
+                    tablaActualizar.addEventListener('click', async (e) => {
+                        const btn = e.target.closest('.btn-guardar');
+                        if (!btn) return;
+
+                        const idOrden = parseInt(btn.dataset.id, 10);
+                        const select = tablaActualizar.querySelector(`.select-estatus[data-id="${idOrden}"]`);
+                        const idStatus = parseInt(select.value, 10);
+
+                        btn.disabled = true;
+                        try {
+                            const resp = await fetch('/api/Orden/estatus', {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ idOrden, idStatus })
+                            });
+                            const data = await resp.json();
+                            if (resp.ok && data.exito) {
+                                await cargarDatos();
+                            } else {
+                                alert('Error: ' + (data.mensaje || 'No se pudo actualizar'));
+                            }
+                        } catch (err) {
+                            alert('Error al conectar con el servidor.');
+                        } finally {
+                            btn.disabled = false;
+                        }
+                    });
+
+                    buscador.addEventListener('input', renderizar);
+                    cargarDatos();
+                });
+    </script>
+
+    <script src="js/config.js?v=2"></script>
+
+</body>
+</html>

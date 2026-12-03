@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bienvenido - Rikey Solutions MX</title>
+    <script src="js/app-core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #090d16;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           SECCIÓN 1: PANTALLA DE BIENVENIDA
+           ========================================= */
+        .welcome-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 520px;
+            overflow: hidden;
+            background: radial-gradient(circle at 68% 45%, #162033 0%, #0b101b 55%, #070a11 100%);
+        }
+
+        /* Avatar grande pegado abajo a la izquierda, sin empujar el texto */
+        .mascot-wrapper {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            z-index: 2;
+            height: 88dvh;
+            display: flex;
+            align-items: flex-end;
+            pointer-events: none;
+        }
+
+        .mascot-img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            object-position: left bottom;
+            transform-origin: left bottom;
+            filter: drop-shadow(10px 10px 28px rgba(0, 0, 0, 0.85));
+        }
+
+        .welcome-section.en-vista .mascot-img {
+            animation: mascotRespirar 3.8s ease-in-out infinite;
+        }
+
+        /* Texto posicionado a la derecha sin salirse de la pantalla */
+        .bienvenido-stack {
+            position: absolute;
+            right: 4vw;
+            top: 47%;
+            transform: translateY(-50%);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .bienvenido-line {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.8rem, 8.2vw, 8.8rem);
+            line-height: 0.90;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+            white-space: nowrap;
+            will-change: transform;
+        }
+
+        .bienvenido-solid {
+            color: #f5eb18;
+            text-shadow: 0 0 26px rgba(245, 235, 24, 0.25);
+        }
+
+        .bienvenido-outline-1 {
+            color: transparent;
+            -webkit-text-stroke: 2.2px #f5eb18;
+        }
+
+        .bienvenido-outline-2 {
+            color: transparent;
+            -webkit-text-stroke: 1.8px rgba(245, 235, 24, 0.82);
+        }
+
+        .welcome-section.en-vista .bienvenido-solid {
+            animation: ondaLetras 2.8s ease-in-out infinite 0s;
+        }
+
+        .welcome-section.en-vista .bienvenido-outline-1 {
+            animation: ondaLetras 2.8s ease-in-out infinite 0.25s;
+        }
+
+        .welcome-section.en-vista .bienvenido-outline-2 {
+            animation: ondaLetras 2.8s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes ondaLetras {
+            0%, 100% {
+                transform: translateX(0px) translateY(0px);
+            }
+            50% {
+                transform: translateX(-10px) translateY(-5px);
+            }
+        }
+
+        @keyframes mascotRespirar {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.015);
+            }
+        }
+
+        .scroll-cue-btn {
+            position: absolute;
+            bottom: clamp(18px, 3dvh, 28px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-cue-btn:hover {
+            background-color: rgba(245, 235, 24, 0.18);
+            border-color: #f5eb18;
+            color: #f5eb18;
+            box-shadow: 0 0 18px rgba(245, 235, 24, 0.35);
+        }
+
+        .scroll-cue-btn i {
+            font-size: 1.55rem;
+            animation: arrowSlideUp 1.6s infinite ease-in-out;
+        }
+
+        @keyframes arrowSlideUp {
+            0% {
+                transform: translateY(6px);
+                opacity: 0.25;
+            }
+            50% {
+                transform: translateY(-4px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(6px);
+                opacity: 0.25;
+            }
+        }
+
+        /* =========================================
+           AJUSTE AUTOMÁTICO PARA TELÉFONO / VERTICAL
+           ========================================= */
+        @media (max-width: 768px) {
+            .bienvenido-stack {
+                right: auto;
+                left: 50%;
+                top: 9dvh;
+                transform: translateX(-50%);
+                align-items: center;
+            }
+
+            .bienvenido-line {
+                font-size: clamp(2.5rem, 12.2vw, 4.8rem);
+            }
+
+            .mascot-wrapper {
+                left: 0;
+                bottom: 0;
+                height: 64dvh;
+            }
+
+            @keyframes ondaLetras {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-6px);
+                }
+            }
+        }
+
+        /* =========================================
+           SECCIÓN 2: CUADRO DE INICIO DE SESIÓN
+           ========================================= */
+        .login-section {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            background: radial-gradient(circle at 50% 45%, #141e30 0%, #070b12 70%, #04060a 100%);
+        }
+
+        .login-card {
+            background-color: rgba(15, 23, 42, 0.88);
+            border: 1px solid #00f0ff;
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.28);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 440px;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo-empresa {
+            max-height: 95px;
+            width: auto;
+            max-width: 100%;
+            display: block;
+            margin: 0 auto 0.5rem auto;
+            object-fit: contain;
+        }
+
+        .neon-title {
+            color: #00f0ff;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .form-control {
+            background-color: rgba(10, 16, 30, 0.92) !important;
+            border: 1px solid rgba(0, 240, 255, 0.4) !important;
+            color: #fff !important;
+        }
+
+        .form-control:focus {
+            border-color: #00f0ff !important;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.4) !important;
+        }
+
+        .btn-neon {
+            background-color: #00f0ff;
+            color: #0f1626;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-neon:hover {
+            background-color: #00d4e0;
+            box-shadow: 0 0 15px #00f0ff;
+        }
+
+        .link-neon {
+            color: #00f0ff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .link-neon:hover {
+            text-decoration: underline;
+            color: #7df9ff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         1. PANTALLA DE BIENVENIDA
+         ============================================================ -->
+    <section id="pantallaBienvenida" class="welcome-section en-vista">
+        <div class="mascot-wrapper">
+            <img id="imgMascota" src="imagenes/ricar.png" alt="Rikey Solutions MX" class="mascot-img">
+        </div>
+
+        <div class="bienvenido-stack">
+            <span class="bienvenido-line bienvenido-solid">BIENVENIDO</span>
+            <span class="bienvenido-line bienvenido-outline-1">BIENVENIDO</span>
+            <span class="bienvenido-line bienvenido-outline-2">BIENVENIDO</span>
+        </div>
+
+        <button type="button" id="btnIrLogin" class="scroll-cue-btn" title="Deslizar para iniciar sesión">
+            <i class="bi bi-arrow-up"></i>
+        </button>
+    </section>
+
+    <!-- ============================================================
+         2. CUADRO DE INICIO DE SESIÓN Y REGISTRO CON VALIDACIÓN
+         ============================================================ -->
+    <section id="seccionLogin" class="login-section">
+        <div class="login-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <img id="imgLogoEmpresa" src="imagenes/LogoRi.png" alt="Rikey Solutions MX" class="logo-empresa">
+                <div id="logoFallback" class="d-none mb-2">
+                    <i class="bi bi-cpu display-4 text-info"></i>
+                </div>
+                <h3 class="fw-bold neon-title mt-1 text-uppercase">Rikey Solutions MX</h3>
+                <p id="subtituloVista" class="small opacity-75 mb-0">Inicia sesión con tu correo y contraseña</p>
+            </div>
+
+            <!-- FORMULARIO 1: INICIO DE SESIÓN DIRECTO -->
+            <form id="formLogin" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label class="form-label small text-info">Correo Electrónico *</label>
+                    <input type="email" id="txtLoginCorreo" class="form-control" placeholder="usuario@dominio.com" required>
+                    <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small text-info">Contraseña *</label>
+                    <input type="password" id="txtLoginPassword" class="form-control" placeholder="••••••••" required>
+                    <div class="invalid-feedback">Ingresa tu contraseña.</div>
+                </div>
+
+                <button type="submit" id="btnIngresar" class="btn btn-neon w-100 py-2 mb-3">
+                    <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                </button>
+
+                <div class="text-center small pt-2 border-top border-secondary border-opacity-25">
+                    <span class="opacity-75">¿Usuario nuevo?</span>
+                    <a id="linkIrRegistro" class="link-neon fw-semibold ms-1">Crear cuenta nueva</a>
+                </div>
+            </form>
+
+            <!-- FORMULARIO 2: REGISTRO DE NUEVO USUARIO (ENVÍA CÓDIGO) -->
+            <form id="formRegistro" class="needs-validation d-none" novalidate>
+                <div class="mb-3">
+                    <label class="form-label small text-info">Nombre Completo *</label>
+                    <input type="text" id="txtRegNombre" class="form-control" placeholder="Ej. Juan Pérez" required>
+                    <div class="invalid-feedback">Ingresa tu nombre completo.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small text-info">Correo Electrónico *</label>
+                    <input type="email" id="txtRegCorreo" class="form-control" placeholder="tucorreo@dominio.com" required>
+                    <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small text-info">Contraseña *</label>
+                    <input type="password" id="txtRegPassword" class="form-control" minlength="4" placeholder="••••••••" required>
+                    <div class="invalid-feedback">Ingresa una contraseña (mínimo 4 caracteres).</div>
+                </div>
+
+                <button type="submit" id="btnRegistrar" class="btn btn-neon w-100 py-2 mb-3">
+                    <i class="bi bi-person-plus"></i> Registrarme y Validar Correo
+                </button>
+
+                <div class="text-center small pt-2 border-top border-secondary border-opacity-25">
+                    <span class="opacity-75">¿Ya tienes cuenta?</span>
+                    <a id="linkVolverLogin" class="link-neon fw-semibold ms-1">Volver a Iniciar Sesión</a>
+                </div>
+            </form>
+
+            <!-- FORMULARIO 3: VALIDACIÓN DEL CÓDIGO DE 6 DÍGITOS -->
+            <form id="formVerificarCorreo" class="needs-validation d-none" novalidate>
+                <div class="alert alert-info py-2 small bg-dark text-info border-info mb-3">
+                    <i class="bi bi-envelope-check"></i> Enviamos un código de 6 dígitos a <strong id="lblCorreoRegistro"></strong> para activar tu cuenta.
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small text-info">Código de Verificación (6 dígitos) *</label>
+                    <input type="text" id="txtCodigoRegistro" class="form-control text-center fs-4 fw-bold"
+                           maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+                    <div class="invalid-feedback">Ingresa el código numérico de 6 dígitos.</div>
+                </div>
+
+                <button type="submit" id="btnConfirmarCodigo" class="btn btn-neon w-100 py-2 mb-2">
+                    <i class="bi bi-check-circle"></i> Verificar Correo y Activar Cuenta
+                </button>
+
+                <button type="button" id="btnCorregirRegistro" class="btn btn-outline-secondary btn-sm w-100">
+                    <i class="bi bi-arrow-left"></i> Corregir correo o reenviar código
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let idUsuarioNuevo = 0;
+            let correoNuevo = '';
+
+            function getForm(id = '') {
+                const el = document.getElementById(id);
+                return el instanceof HTMLFormElement ? el : null;
+            }
+
+            function getInput(id = '') {
+                const el = document.getElementById(id);
+                return el instanceof HTMLInputElement ? el : null;
+            }
+
+            function getButton(id = '') {
+                const el = document.getElementById(id);
+                return el instanceof HTMLButtonElement ? el : null;
+            }
+
+            const imgMascota = document.getElementById('imgMascota');
+            if (imgMascota) {
+                imgMascota.addEventListener('error', () => {
+                    imgMascota.style.display = 'none';
+                });
+            }
+
+            const imgLogoEmpresa = document.getElementById('imgLogoEmpresa');
+            if (imgLogoEmpresa) {
+                imgLogoEmpresa.addEventListener('error', () => {
+                    imgLogoEmpresa.style.display = 'none';
+                    document.getElementById('logoFallback')?.classList.remove('d-none');
+                });
+            }
+
+            const pantallaBienvenida = document.getElementById('pantallaBienvenida');
+            const seccionLogin = document.getElementById('seccionLogin');
+            const subtitulo = document.getElementById('subtituloVista');
+
+            const formLogin = getForm('formLogin');
+            const formRegistro = getForm('formRegistro');
+            const formVerificar = getForm('formVerificarCorreo');
+
+            const txtLoginCorreo = getInput('txtLoginCorreo');
+            const txtLoginPassword = getInput('txtLoginPassword');
+            const txtRegNombre = getInput('txtRegNombre');
+            const txtRegCorreo = getInput('txtRegCorreo');
+            const txtRegPassword = getInput('txtRegPassword');
+            const txtCodigoRegistro = getInput('txtCodigoRegistro');
+
+            const btnIrLogin = getButton('btnIrLogin');
+            const btnIngresar = getButton('btnIngresar');
+            const btnRegistrar = getButton('btnRegistrar');
+            const btnConfirmarCodigo = getButton('btnConfirmarCodigo');
+            const btnCorregirRegistro = getButton('btnCorregirRegistro');
+
+            const linkIrRegistro = document.getElementById('linkIrRegistro');
+            const linkVolverLogin = document.getElementById('linkVolverLogin');
+            const lblCorreoRegistro = document.getElementById('lblCorreoRegistro');
+
+            if (pantallaBienvenida) {
+                const observadorBienvenida = new IntersectionObserver((entradas) => {
+                    entradas.forEach((entrada) => {
+                        if (entrada.isIntersecting) {
+                            pantallaBienvenida.classList.add('en-vista');
+                        } else {
+                            pantallaBienvenida.classList.remove('en-vista');
+                        }
+                    });
+                }, { threshold: 0.25 });
+
+                observadorBienvenida.observe(pantallaBienvenida);
+            }
+
+            btnIrLogin?.addEventListener('click', () => {
+                seccionLogin?.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => txtLoginCorreo?.focus(), 600);
+            });
+
+            function mostrarVista(vista = 'login') {
+                formLogin?.classList.add('d-none');
+                formRegistro?.classList.add('d-none');
+                formVerificar?.classList.add('d-none');
+
+                if (vista === 'login') {
+                    formLogin?.classList.remove('d-none');
+                    if (subtitulo) subtitulo.textContent = 'Inicia sesión con tu correo y contraseña';
+                } else if (vista === 'registro') {
+                    formRegistro?.classList.remove('d-none');
+                    if (subtitulo) subtitulo.textContent = 'Crea tu cuenta nueva';
+                } else if (vista === 'verificar') {
+                    formVerificar?.classList.remove('d-none');
+                    if (subtitulo) subtitulo.textContent = 'Valida tu correo electrónico';
+                }
+            }
+
+            linkIrRegistro?.addEventListener('click', () => {
+                formRegistro?.classList.remove('was-validated');
+                mostrarVista('registro');
+            });
+
+            linkVolverLogin?.addEventListener('click', () => {
+                formLogin?.classList.remove('was-validated');
+                mostrarVista('login');
+            });
+
+            btnCorregirRegistro?.addEventListener('click', () => {
+                if (txtCodigoRegistro) txtCodigoRegistro.value = '';
+                mostrarVista('registro');
+            });
+
+            // 1. INICIO DE SESIÓN DIRECTO
+            formLogin?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!formLogin || !txtLoginCorreo || !txtLoginPassword) return;
+
+                if (!formLogin.checkValidity()) {
+                    formLogin.classList.add('was-validated');
+                    RikeyApp.notificar('advertencia', 'Datos incompletos', 'Ingresa tu correo y contraseña.');
+                    return;
+                }
+
+                const correo = txtLoginCorreo.value.trim();
+                const password = txtLoginPassword.value.trim();
+
+                await RikeyApp.ejecutarConBoton(btnIngresar, 'Ingresando...', async () => {
+                    try {
+                        const data = await RikeyApp.apiFetch('/api/Auth/login', {
+                            method: 'POST',
+                            body: JSON.stringify({ correo, password, contrasena: password })
+                        });
+
+                        RikeyApp.guardarSesion({
+                            idUsuario: data.idUsuario,
+                            usuario: data.correo,
+                            nombreCompleto: data.nombreCompleto,
+                            fechaLogin: new Date().toISOString()
+                        });
+
+                        window.location.replace('menu.html');
+                    } catch (err) {
+                        const msg = err instanceof Error ? err.message : 'Error inesperado al iniciar sesión.';
+                        RikeyApp.notificar('error', 'Acceso denegado', msg);
+                    }
+                });
+            });
+
+            // 2. CREAR USUARIO NUEVO Y ENVIAR CÓDIGO AL CORREO
+            formRegistro?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!formRegistro || !txtRegNombre || !txtRegCorreo || !txtRegPassword) return;
+
+                if (!formRegistro.checkValidity()) {
+                    formRegistro.classList.add('was-validated');
+                    RikeyApp.notificar('advertencia', 'Formulario incompleto', 'Completa todos los campos requeridos.');
+                    return;
+                }
+
+                const nombre = txtRegNombre.value.trim();
+                const correo = txtRegCorreo.value.trim();
+                const contrasena = txtRegPassword.value.trim();
+
+                await RikeyApp.ejecutarConBoton(btnRegistrar, 'Enviando código...', async () => {
+                    try {
+                        const data = await RikeyApp.apiFetch('/api/Auth/registrar', {
+                            method: 'POST',
+                            body: JSON.stringify({ nombre, correo, contrasena })
+                        });
+
+                        idUsuarioNuevo = data.idUsuario;
+                        correoNuevo = data.correoDestino || correo;
+                        if (lblCorreoRegistro) lblCorreoRegistro.textContent = correoNuevo;
+
+                        mostrarVista('verificar');
+                        txtCodigoRegistro?.focus();
+                        RikeyApp.notificar('info', 'Código enviado', 'Revisa tu bandeja de entrada o spam para activar tu cuenta.');
+                    } catch (err) {
+                        const msg = err instanceof Error ? err.message : 'Error al registrar el usuario.';
+                        RikeyApp.notificar('error', 'Error al registrar', msg);
+                    }
+                });
+            });
+
+            // 3. VALIDAR CÓDIGO DEL NUEVO USUARIO Y VOLVER AL LOGIN
+            formVerificar?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!formVerificar || !txtCodigoRegistro) return;
+
+                if (!formVerificar.checkValidity()) {
+                    formVerificar.classList.add('was-validated');
+                    RikeyApp.notificar('advertencia', 'Código inválido', 'Escribe los 6 dígitos enviados a tu correo.');
+                    return;
+                }
+
+                const codigo = txtCodigoRegistro.value.trim();
+
+                await RikeyApp.ejecutarConBoton(btnConfirmarCodigo, 'Validando...', async () => {
+                    try {
+                        await RikeyApp.apiFetch('/api/Auth/verificar-codigo', {
+                            method: 'POST',
+                            body: JSON.stringify({ idUsuario: idUsuarioNuevo, codigo })
+                        });
+
+                        if (txtLoginCorreo) txtLoginCorreo.value = correoNuevo;
+                        if (txtLoginPassword) txtLoginPassword.value = '';
+                        txtCodigoRegistro.value = '';
+                        formRegistro?.reset();
+
+                        mostrarVista('login');
+                        txtLoginPassword?.focus();
+                        RikeyApp.notificar('exito', 'Correo verificado', 'Tu cuenta fue activada. Ya puedes iniciar sesión.');
+                    } catch (err) {
+                        const msg = err instanceof Error ? err.message : 'El código no pudo validarse.';
+                        RikeyApp.notificar('error', 'Código incorrecto', msg);
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="js/config.js?v=2"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

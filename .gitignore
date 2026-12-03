@@ -1,0 +1,5 @@
+.vs/
+MiWebAPI/bin/
+MiWebAPI/obj/
+MiWebAPI/Properties/PublishProfiles/
+MiWebAPI/appsettings.Development.json

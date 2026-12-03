@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0e1117;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 650px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient( 90deg, #111420 0%, #112f38 50%, #111420 100% );
+    border-radius: 10px;
+}
+
+.logo img {
+    width: 450px;
+    max-width: 100%;
+}
+
+.login-box {
+    width: 420px;
+    padding: 40px;
+    background: rgba(10,40,50,.85);
+    border: 1px solid #00e5ff;
+    border-radius: 6px;
+    box-shadow: 0 0 20px rgba(0,229,255,.4);
+}
+
+    .login-box h2 {
+        text-align: center;
+        color: #00f0ff;
+        margin-bottom: 40px;
+        font-size: 36px;
+    }
+
+.grupo {
+    margin-bottom: 25px;
+}
+
+    .grupo label {
+        display: block;
+        color: #00f0ff;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    .grupo input {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #00e5ff;
+        border-radius: 5px;
+        background: #11283e;
+        color: white;
+        outline: none;
+        font-size: 16px;
+    }
+
+        .grupo input:focus {
+            box-shadow: 0 0 12px #00e5ff;
+        }
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #12334b;
+    color: #00f0ff;
+    border: 2px solid #00e5ff;
+    border-radius: 5px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    button:hover {
+        background: #00e5ff;
+        color: #111;
+    }
+
+#mensaje {
+    text-align: center;
+    margin-top: 15px;
+    color: white;
+}
+
+@media(max-width:900px) {
+
+    .contenedor {
+        flex-direction: column;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .logo img {
+        width: 300px;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 450px;
+    }
+}

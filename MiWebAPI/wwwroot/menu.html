@@ -1,0 +1,272 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Menú Principal - Rikey Solutions MX</title>
+    <script src="js/app-core.js"></script>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh; /* Altura dinámica real en navegadores móviles */
+            background-color: #06090f !important;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Video de fondo siempre activo y adaptable */
+        #video-fondo {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Barra Superior Responsiva */
+        .top-bar {
+            position: relative;
+            background-color: rgba(10, 16, 26, 0.88);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 10px clamp(12px, 3vw, 28px);
+            z-index: 10;
+            flex-shrink: 0;
+            gap: 10px;
+        }
+
+        .user-badge {
+            color: #00f0ff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            max-width: 180px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Contenedor Principal Centrado */
+        main {
+            position: relative;
+            z-index: 1;
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(12px, 3vh, 28px) clamp(12px, 3vw, 24px);
+        }
+
+        /* Tarjeta fluida que se adapta a cualquier resolución */
+        .main-card {
+            background-color: rgba(11, 18, 28, 0.78);
+            backdrop-filter: blur(7px);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: clamp(14px, 2vw, 20px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            width: 100%;
+            max-width: 960px;
+            padding: clamp(20px, 4vw, 48px);
+        }
+
+        /* Logo escalable según el alto y ancho de pantalla */
+        .logo-principal {
+            width: 100%;
+            max-width: clamp(140px, 35vw, 260px);
+            max-height: 28vh;
+            object-fit: contain;
+        }
+
+        /* Botones del menú fluidos */
+        .menu-option-btn {
+            background-color: rgba(9, 16, 24, 0.92);
+            border: 2px solid #5a738e;
+            border-radius: clamp(16px, 2.5vw, 25px);
+            padding: clamp(12px, 2vh, 18px) clamp(16px, 3vw, 28px);
+            color: #00f0ff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 2vw, 20px);
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            width: 100%;
+        }
+
+            .menu-option-btn:hover,
+            .menu-option-btn:active {
+                border-color: #00f0ff;
+                background-color: rgba(12, 26, 41, 0.96);
+                box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), inset 0 0 10px rgba(0, 240, 255, 0.2);
+                transform: translateY(-2px);
+                color: #ffffff;
+            }
+
+        .menu-icon {
+            font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+            color: #00f0ff;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .menu-text {
+            font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+            font-weight: 800;
+            letter-spacing: clamp(0.5px, 0.15vw, 1.5px);
+            text-transform: uppercase;
+            color: #00f0ff;
+            line-height: 1.2;
+        }
+
+        .menu-option-btn:hover .menu-text,
+        .menu-option-btn:hover .menu-icon {
+            color: #ffffff;
+            text-shadow: 0 0 8px #00f0ff;
+        }
+
+        /* Ajustes específicos para pantallas muy bajas (ej. laptops pequeñas o móvil horizontal) */
+        @media (max-height: 620px) {
+            .logo-principal {
+                max-width: 150px;
+                max-height: 140px;
+            }
+
+            .menu-option-btn {
+                padding: 10px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Video de Fondo Siempre Activo -->
+    <video id="video-fondo" autoplay loop muted playsinline>
+        <source src="imagenes/AZUL_1.mp4" type="video/mp4">
+    </video>
+
+    <!-- Barra Superior de Sesión -->
+    <header class="top-bar d-flex justify-content-between align-items-center flex-wrap">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-person-circle fs-5 text-info"></i>
+            <span class="small opacity-75 d-none d-sm-inline">Sesión activa:</span>
+            <span id="lblUsuarioActivo" class="user-badge">Cargando...</span>
+        </div>
+        <button type="button" id="btnCerrarSesion" class="btn btn-outline-danger btn-sm px-2 px-sm-3">
+            <i class="bi bi-box-arrow-right"></i> <span class="d-none d-xs-inline">Cerrar Sesión</span>
+        </button>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main>
+        <div class="main-card">
+            <div class="row align-items-center g-4 g-md-5">
+
+                <!-- Columna Izquierda: Logo -->
+                <div class="col-12 col-md-5 text-center">
+                    <img src="imagenes/LogoRi.png" alt="Rikey Solutions MX" class="img-fluid logo-principal">
+                </div>
+
+                <!-- Columna Derecha: Opciones del Menú -->
+                <div class="col-12 col-md-7">
+                    <div class="d-flex flex-column gap-3 gap-md-4">
+
+                        <!-- Opción 1: Agregar Orden -->
+                        <a href="AgregarOrden.html" class="menu-option-btn">
+                            <div class="menu-icon">
+                                <i class="bi bi-plus-circle"></i>
+                            </div>
+                            <span class="menu-text">Agregar Orden</span>
+                        </a>
+
+                        <!-- Opción 2: Consultar / Actualizar El Estatus -->
+                        <a href="ActualizarEstado.html" class="menu-option-btn">
+                            <div class="menu-icon">
+                                <i class="bi bi-file-earmark-check"></i>
+                            </div>
+                            <span class="menu-text">Consultar El Estatus</span>
+                        </a>
+
+                        <!-- Opción 3: Buscar Órdenes -->
+                        <a href="VerOrden.html" class="menu-option-btn">
+                            <div class="menu-icon">
+                                <i class="bi bi-display"></i>
+                            </div>
+                            <span class="menu-text">Buscar Órdenes</span>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const videoFondo = document.getElementById('video-fondo');
+
+                    // Mantener reproducción activa en todo momento
+                    if (videoFondo) {
+                        videoFondo.play().catch(() => {
+                            document.addEventListener('click', () => videoFondo.play(), { once: true });
+                            document.addEventListener('touchstart', () => videoFondo.play(), { once: true });
+                        });
+
+                        document.addEventListener('visibilitychange', () => {
+                            if (!document.hidden && videoFondo.paused) {
+                                videoFondo.play();
+                            }
+                        });
+                    }
+
+                    // Verificar sesión activa
+                    const sesion = (typeof RikeyApp !== 'undefined' && RikeyApp.obtenerSesion)
+                        ? RikeyApp.obtenerSesion()
+                        : JSON.parse(localStorage.getItem('rikey_sesion') || localStorage.getItem('usuarioSesion') || 'null');
+
+                    if (!sesion) {
+                        window.location.replace('index.html');
+                        return;
+                    }
+
+                    const lblUsuario = document.getElementById('lblUsuarioActivo');
+                    if (lblUsuario) {
+                        lblUsuario.textContent = sesion.nombreCompleto || sesion.usuario || 'Usuario';
+                    }
+
+                    document.getElementById('btnCerrarSesion')?.addEventListener('click', () => {
+                        if (typeof RikeyApp !== 'undefined' && RikeyApp.cerrarSesion) {
+                            RikeyApp.cerrarSesion();
+                        } else {
+                            localStorage.clear();
+                            window.location.replace('index.html');
+                        }
+                    });
+                });
+    </script>
+    <script src="js/config.js?v=2"></script>
+</body>
+</html>
